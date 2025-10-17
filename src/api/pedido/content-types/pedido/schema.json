@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pedidos",
+  "info": {
+    "singularName": "pedido",
+    "pluralName": "pedidos",
+    "displayName": "Pedido"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "numero": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "estado": {
+      "type": "enumeration",
+      "enum": [
+        "pendiente",
+        "preparacion",
+        "enviado",
+        "entregado",
+        "cancelado"
+      ]
+    },
+    "fecha_envio": {
+      "type": "datetime"
+    },
+    "fecha_entrega": {
+      "type": "datetime"
+    },
+    "informacion_envio": {
+      "type": "blocks"
+    },
+    "items": {
+      "type": "json"
+    },
+    "total": {
+      "type": "decimal"
+    },
+    "transporte_patente": {
+      "type": "string"
+    },
+    "documento_tributario": {
+      "type": "string"
+    },
+    "cliente": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::cliente.cliente",
+      "inversedBy": "pedidos"
+    }
+  }
+}
